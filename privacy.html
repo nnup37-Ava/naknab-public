@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>นโยบายความเป็นส่วนตัว นากนับ (NakNab Privacy Policy) — VeritY</title>
-  <meta name="description" content="นโยบายความเป็นส่วนตัวและวิธีลบข้อมูลของแอป นากนับ (NakNab) บน Google Play โดย VeritY — สมุดบัญชีเข้ารหัสในเครื่อง 100% ไม่มีโฆษณา ไม่มี Cloud AI">
+  <meta name="description" content="นโยบายความเป็นส่วนตัวและวิธีลบข้อมูลของแอป นากนับ (NakNab) บน Google Play โดย VeritY">
   <meta name="theme-color" content="#FFF9F0">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://nnup37-ava.github.io/naknab-public/privacy.html">
@@ -15,18 +15,11 @@
         var params = new URLSearchParams(window.location.search);
         var qLang = (params.get('lang') || '').toLowerCase();
         var hash = (window.location.hash || '').toLowerCase();
-        var lang = 'th';
-        if (qLang === 'en' || hash === '#en') {
-          lang = 'en';
-        } else if (qLang === 'th' || hash === '#th') {
-          lang = 'th';
-        }
+        var lang = (qLang === 'en' || hash === '#en') ? 'en' : 'th';
         root.classList.add('js-ready');
         root.setAttribute('data-active-lang', lang);
         root.setAttribute('lang', lang);
-      } catch (e) {
-        /* Fallback gracefully to progressive non-JS bilingual display */
-      }
+      } catch (e) {}
     })();
   </script>
   <style>
@@ -40,1041 +33,290 @@
       --border-warm: #EDE2D2;
       --brand-teal: #0B625C;
       --brand-teal-dark: #074742;
-      --brand-mint: #CBECE4;
-      --accent-cocoa: #765441;
       --text-primary: #1F2937;
       --text-secondary: #374151;
       --text-muted: #4B5563;
       --code-bg: #EEF2F5;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
       --radius-pill: 999px;
-      --shadow-card: 0 1px 3px rgba(17, 24, 39, 0.05);
-      --max-width: 880px;
+      --max-width: 820px;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg-page);
+      background: var(--bg-page);
       color: var(--text-primary);
-      font-family: "Mitr", "Noto Sans Thai", "Sarabun", "Thonburi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Mitr", "Noto Sans Thai", "Sarabun", "Thonburi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 16px;
-      line-height: 1.75;
+      line-height: 1.72;
     }
-
-    /* Progressive-enhancement language visibility */
-    html.js-ready[data-active-lang="th"] .lang-en {
-      display: none !important;
-    }
-
-    html.js-ready[data-active-lang="en"] .lang-th {
-      display: none !important;
-    }
-
-    /* When JS is disabled, separate Thai and English cleanly within each card */
-    html:not(.js-ready) .lang-en {
-      margin-top: 1.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px dashed var(--border-card);
-    }
-
-    a {
-      color: var(--brand-teal);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    a:hover, a:focus-visible {
-      color: var(--brand-teal-dark);
-    }
-
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid var(--brand-teal);
-      outline-offset: 2px;
-    }
-
+    html.js-ready[data-active-lang="th"] .lang-en,
+    html.js-ready[data-active-lang="en"] .lang-th { display: none !important; }
+    html:not(.js-ready) .lang-en { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-card); }
+    a { color: var(--brand-teal); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover, a:focus-visible { color: var(--brand-teal-dark); }
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.9em;
-      background-color: var(--code-bg);
-      color: var(--text-primary);
-      padding: 0.14em 0.42em;
-      border-radius: 6px;
-      word-break: break-word;
+      background: var(--code-bg);
+      padding: 0.1em 0.36em;
+      border-radius: 5px;
     }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--brand-teal);
-      color: #FFFFFF;
-      padding: 0.6rem 1rem;
-      border-radius: 0 0 8px 0;
-      z-index: 100;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .skip-link:focus {
-      left: 0;
-    }
-
-    /* Top Sticky Utility Bar */
     .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background-color: rgba(255, 249, 240, 0.96);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 249, 240, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-warm);
     }
-
     .top-bar-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0.65rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
+      max-width: var(--max-width); margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
     }
-
-    .brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      text-decoration: none;
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 1.05rem;
+    .brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--text-primary); font-weight: 700; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--brand-teal); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-
-    .brand-badge-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background-color: var(--brand-teal);
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .pill-link {
+      padding: 0.34rem 0.78rem; border-radius: var(--radius-pill);
+      border: 1.5px solid var(--brand-teal); background: #fff; color: var(--brand-teal);
+      font-size: 0.85rem; font-weight: 600; text-decoration: none;
     }
-
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .delete-jump-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.38rem 0.8rem;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--brand-teal);
-      background-color: #FFFFFF;
-      color: var(--brand-teal);
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .delete-jump-btn:hover {
-      background-color: var(--bg-mint-soft);
-      color: var(--brand-teal-dark);
-    }
-
-    .lang-switcher {
-      display: inline-flex;
-      background-color: #FFFFFF;
-      border: 1.5px solid var(--border-warm);
-      border-radius: var(--radius-pill);
-      padding: 2px;
-      gap: 2px;
-    }
-
+    .lang-switcher { display: inline-flex; background: #fff; border: 1.5px solid var(--border-warm); border-radius: var(--radius-pill); padding: 2px; gap: 2px; }
     .lang-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.32rem 0.78rem;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      text-decoration: none;
-      line-height: 1.3;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      border: none; background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 0.84rem; font-weight: 600;
+      padding: 0.28rem 0.72rem; border-radius: var(--radius-pill); text-decoration: none;
     }
-
-    .lang-btn:hover {
-      background-color: var(--bg-cream);
-      color: var(--brand-teal-dark);
-    }
-
     html.js-ready[data-active-lang="th"] .lang-btn[data-set-lang="th"],
-    html.js-ready[data-active-lang="en"] .lang-btn[data-set-lang="en"] {
-      background-color: var(--brand-teal);
-      color: #FFFFFF;
+    html.js-ready[data-active-lang="en"] .lang-btn[data-set-lang="en"] { background: var(--brand-teal); color: #fff; }
+    .hero { background: var(--bg-cream); border-bottom: 1px solid var(--border-warm); padding: 2rem 1.25rem 1.65rem; }
+    .hero-inner, .main, .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+    .eyebrow {
+      display: inline-block; background: var(--bg-mint-soft); border: 1px solid var(--border-mint);
+      color: var(--brand-teal-dark); font-size: 0.82rem; font-weight: 600;
+      padding: 0.22rem 0.72rem; border-radius: var(--radius-pill); margin-bottom: 0.7rem;
     }
-
-    /* Warm Cream Hero Header */
-    .hero-header {
-      background-color: var(--bg-cream);
-      border-bottom: 1px solid var(--border-warm);
-      padding: 2.25rem 1.25rem 2rem;
+    h1 { margin: 0 0 0.45rem; font-size: clamp(1.55rem, 3.6vw, 2rem); line-height: 1.3; }
+    .subtitle { margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.98rem; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.6rem; }
+    .meta-item { background: #fff; border: 1px solid var(--border-warm); border-radius: var(--radius-md); padding: 0.6rem 0.85rem; }
+    .meta-label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+    .meta-value { font-size: 0.92rem; font-weight: 600; }
+    .main { padding: 1.5rem 1.25rem 3rem; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg); padding: 1.35rem 1.35rem; margin-bottom: 1rem;
+      scroll-margin-top: 4.5rem;
     }
-
-    .hero-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-    }
-
-    .eyebrow-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background-color: var(--bg-mint-soft);
-      border: 1px solid var(--border-mint);
-      color: var(--brand-teal-dark);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.28rem 0.8rem;
-      border-radius: var(--radius-pill);
-      margin-bottom: 0.85rem;
-    }
-
-    .hero-title {
-      margin: 0 0 0.55rem;
-      font-size: clamp(1.65rem, 3.8vw, 2.2rem);
-      line-height: 1.32;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-
-    .hero-subtitle {
-      margin: 0 0 1.35rem;
-      font-size: 1.02rem;
-      color: var(--text-secondary);
-      max-width: 720px;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
-      margin-top: 1.1rem;
-    }
-
-    .meta-item {
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-md);
-      padding: 0.75rem 0.95rem;
-    }
-
-    .meta-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-muted);
-      margin-bottom: 0.15rem;
-    }
-
-    .meta-value {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      word-break: break-word;
-    }
-
-    /* Quick Summary Highlights */
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 0.7rem;
-      margin-top: 1.1rem;
-    }
-
-    .trust-pill {
-      background-color: var(--bg-mint-soft);
-      border: 1px solid var(--border-mint);
-      border-radius: var(--radius-md);
-      padding: 0.65rem 0.85rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--brand-teal-dark);
-    }
-
-    /* Main Content Container */
-    .main-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 1.75rem 1.25rem 3.5rem;
-    }
-
-    /* Section Navigation */
-    .toc-nav {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-lg);
-      padding: 1rem 1.15rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .toc-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin: 0 0 0.6rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .toc-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .toc-links a {
-      display: inline-block;
-      padding: 0.3rem 0.72rem;
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-pill);
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-
-    .toc-links a:hover {
-      border-color: var(--brand-teal);
-      color: var(--brand-teal);
-      background-color: var(--bg-mint-soft);
-    }
-
-    .toc-links a.toc-delete {
-      border-color: var(--brand-teal);
-      color: var(--brand-teal);
-      font-weight: 600;
-    }
-
-    /* Policy Paper Cards */
-    .policy-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem 1.4rem;
-      margin-bottom: 1.25rem;
-      box-shadow: var(--shadow-card);
-      scroll-margin-top: 4.75rem;
-    }
-
-    .policy-card.deletion-card {
-      border: 2px solid var(--brand-teal);
-      background-color: #F4FBF9;
-    }
-
-    .policy-card:target {
-      box-shadow: 0 0 0 3px rgba(11, 98, 92, 0.22);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .section-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 32px;
-      height: 32px;
-      padding: 0 0.45rem;
-      border-radius: 10px;
-      background-color: var(--brand-teal);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.92rem;
-      flex-shrink: 0;
-      margin-top: 0.15rem;
-    }
-
-    .policy-card h2 {
-      margin: 0;
-      font-size: 1.28rem;
-      line-height: 1.4;
-      color: var(--brand-teal-dark);
-    }
-
-    .policy-card h3 {
-      margin: 1.25rem 0 0.45rem;
-      font-size: 1.04rem;
-      line-height: 1.45;
-      color: var(--text-primary);
-    }
-
-    .policy-card p {
-      margin: 0 0 0.85rem;
-      color: var(--text-primary);
-    }
-
-    .policy-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .policy-card ul, .policy-card ol {
-      margin: 0.4rem 0 0.9rem;
-      padding-left: 1.35rem;
-    }
-
-    .policy-card li {
-      margin-bottom: 0.5rem;
-      color: var(--text-primary);
-    }
-
-    .policy-card li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Callout Boxes inside Cards */
-    .callout-box {
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-mint);
-      border-left: 4px solid var(--brand-teal);
-      border-radius: var(--radius-md);
-      padding: 0.95rem 1.1rem;
-      margin: 0.95rem 0;
-    }
-
-    .callout-box strong {
-      color: var(--brand-teal-dark);
-    }
-
-    .deletion-step-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-      margin-top: 0.9rem;
-    }
-
-    .deletion-step {
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-mint);
-      border-radius: var(--radius-md);
-      padding: 1.05rem 1.15rem;
-    }
-
-    .deletion-step h3 {
-      margin-top: 0;
-      color: var(--brand-teal-dark);
-    }
-
-    /* Summary Table */
-    .table-wrap {
-      overflow-x: auto;
-      margin: 0.85rem 0 0.3rem;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-card);
-      background-color: #FFFFFF;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 0.7rem 0.9rem;
-      border-bottom: 1px solid var(--border-card);
-      vertical-align: top;
-    }
-
-    th {
-      background-color: var(--bg-cream);
-      color: var(--text-primary);
-      font-weight: 700;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Footer */
-    .site-footer {
-      background-color: var(--bg-cream);
-      border-top: 1px solid var(--border-warm);
-      padding: 1.75rem 1.25rem;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    @media (min-width: 640px) {
-      .policy-card {
-        padding: 1.85rem 1.9rem;
-      }
-      .hero-header {
-        padding: 2.75rem 1.5rem 2.35rem;
-      }
-    }
-
-    @media print {
-      .top-bar, .toc-nav, .skip-link {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF;
-        color: #000000;
-        font-size: 11pt;
-        line-height: 1.55;
-      }
-      .hero-header, .site-footer {
-        background: #FFFFFF;
-        border-color: #CCCCCC;
-        padding: 1rem 0;
-      }
-      .main-container {
-        padding: 0.75rem 0;
-        max-width: 100%;
-      }
-      .policy-card, .policy-card.deletion-card {
-        background: #FFFFFF;
-        border: 1px solid #CCCCCC;
-        box-shadow: none;
-        page-break-inside: avoid;
-        break-inside: avoid;
-        margin-bottom: 0.85rem;
-        padding: 1rem;
-      }
-      a[href^="http"]::after {
-        content: " (" attr(href) ")";
-        font-size: 0.85em;
-        color: #444444;
-      }
-    }
+    .card.highlight { border: 2px solid var(--brand-teal); background: #F4FBF9; }
+    .card h2 { margin: 0 0 0.65rem; font-size: 1.18rem; color: var(--brand-teal-dark); }
+    .card h3 { margin: 0.9rem 0 0.35rem; font-size: 1rem; color: var(--text-primary); }
+    .card p { margin: 0 0 0.65rem; }
+    .card p:last-child, .card ul:last-child, .card ol:last-child { margin-bottom: 0; }
+    .card ul, .card ol { margin: 0.3rem 0 0.6rem; padding-left: 1.25rem; }
+    .card li { margin-bottom: 0.4rem; }
+    .footer { background: var(--bg-cream); border-top: 1px solid var(--border-warm); padding: 1.3rem 1.25rem; font-size: 0.88rem; color: var(--text-secondary); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; }
+    @media print { .top-bar { display: none !important; } }
   </style>
 </head>
 <body>
   <span id="th" aria-hidden="true"></span>
   <span id="en" aria-hidden="true"></span>
 
-  <a class="skip-link" href="#main-content">
-    <span class="lang-th" lang="th">ข้ามไปยังเนื้อหานโยบาย</span>
-    <span class="lang-en" lang="en">Skip to privacy policy content</span>
-  </a>
-
-  <!-- Sticky Brand & Language Switcher Bar -->
   <div class="top-bar" role="navigation" aria-label="Language and quick actions">
     <div class="top-bar-inner">
-      <a class="brand-lockup" href="#top">
-        <span class="brand-badge-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             <path d="m9 12 2 2 4-4"/>
           </svg>
         </span>
         <span>นากนับ · Privacy</span>
       </a>
-
       <div class="top-actions">
-        <a class="delete-jump-btn" href="#delete-data">
-          <span class="lang-th" lang="th">วิธีลบข้อมูล (#delete-data)</span>
-          <span class="lang-en" lang="en">Data Deletion (#delete-data)</span>
+        <a class="pill-link" href="#delete-data">
+          <span class="lang-th" lang="th">วิธีลบข้อมูล</span>
+          <span class="lang-en" lang="en">Delete Data</span>
         </a>
-        <div class="lang-switcher" role="group" aria-label="เลือกภาษา / Choose language">
-          <a href="?lang=th" class="lang-btn" data-set-lang="th" role="button" aria-pressed="true">ภาษาไทย</a>
-          <a href="?lang=en" class="lang-btn" data-set-lang="en" role="button" aria-pressed="false">English</a>
+        <div class="lang-switcher" role="group" aria-label="เลือกภาษา / Language">
+          <a href="?lang=th" class="lang-btn" data-set-lang="th" role="button" aria-pressed="true">ไทย</a>
+          <a href="?lang=en" class="lang-btn" data-set-lang="en" role="button" aria-pressed="false">EN</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Warm Cream Hero Header -->
-  <header id="top" class="hero-header">
+  <header id="top" class="hero">
     <div class="hero-inner">
       <div class="lang-th" lang="th">
-        <div class="eyebrow-pill">สมุดบัญชีเข้ารหัสในเครื่อง 100% · ไม่มีโฆษณา · ไม่มี Cloud AI</div>
-        <h1 class="hero-title">นโยบายความเป็นส่วนตัวของ นากนับ</h1>
-        <p class="hero-subtitle">
-          อธิบายวิธีที่แอป <strong>นากนับ</strong> (<code>com.verity.moneyrecord</code> บน Google Play) จัดการข้อมูลรายรับรายจ่าย สิทธิ์การเข้าถึงอุปกรณ์ การสำรองข้อมูลเข้ารหัสบน Google Drive ของคุณ ระบบซื้อสิทธิ์แบบไร้เซิร์ฟเวอร์ และขั้นตอนการลบข้อมูลทั้งหมดด้วยตนเอง
-        </p>
+        <span class="eyebrow">เก็บข้อมูลในเครื่อง · ไม่มีโฆษณา · ไม่มีตัวติดตาม</span>
+        <h1>นโยบายความเป็นส่วนตัว นากนับ</h1>
+        <p class="subtitle">สรุปวิธีที่แอป <strong>นากนับ</strong> (<code>com.verity.moneyrecord</code>) ดูแลข้อมูลของคุณ การเชื่อมต่อเสริม และวิธีลบข้อมูล</p>
         <div class="meta-grid">
-          <div class="meta-item">
-            <span class="meta-label">ผู้พัฒนา (Developer)</span>
-            <span class="meta-value">VeritY</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">วันที่มีผล / อัปเดตล่าสุด</span>
-            <span class="meta-value">26 ธันวาคม 2569 (26 Dec 2026)</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">รุ่นแอป Google Play</span>
-            <span class="meta-value"><code>com.verity.moneyrecord</code> (v0.2.4+)</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">อีเมลติดต่อด้านข้อมูล</span>
-            <span class="meta-value"><a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a></span>
-          </div>
-        </div>
-        <div class="trust-strip">
-          <div class="trust-pill">เข้ารหัสในเครื่อง (SQLCipher + Keystore)</div>
-          <div class="trust-pill">AI ขนาดเล็กทำงานออฟไลน์ 100%</div>
-          <div class="trust-pill">ไม่มีโฆษณา &amp; ไม่มี SDK ติดตามผู้ใช้</div>
-          <div class="trust-pill">ไม่มีสิทธิ์ SMS &amp; ไม่เก็บพิกัด GPS</div>
+          <div class="meta-item"><span class="meta-label">ผู้พัฒนา</span><span class="meta-value">VeritY</span></div>
+          <div class="meta-item"><span class="meta-label">อัปเดตล่าสุด</span><span class="meta-value">31 ธันวาคม 2569</span></div>
+          <div class="meta-item"><span class="meta-label">ติดต่อ</span><span class="meta-value"><a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a></span></div>
         </div>
       </div>
-
       <div class="lang-en" lang="en">
-        <div class="eyebrow-pill">100% On-Device Encrypted Ledger · Zero Ads · Zero Cloud AI</div>
-        <h1 class="hero-title">นากนับ (NakNab) Privacy Policy</h1>
-        <p class="hero-subtitle">
-          How <strong>นากนับ</strong> (<code>com.verity.moneyrecord</code> on Google Play) handles your personal finance records, Android permissions, optional encrypted Google Drive backups, serverless Google Play Billing, and self-service data deletion.
-        </p>
+        <span class="eyebrow">On-Device Storage · No Ads · No Trackers</span>
+        <h1>นากนับ (NakNab) Privacy Policy</h1>
+        <p class="subtitle">A brief overview of how <strong>นากนับ</strong> (<code>com.verity.moneyrecord</code>) handles your data, optional services, and data deletion.</p>
         <div class="meta-grid">
-          <div class="meta-item">
-            <span class="meta-label">Developer &amp; Operator</span>
-            <span class="meta-value">VeritY</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">Effective / Updated Date</span>
-            <span class="meta-value">26 December 2026 (26 ธ.ค. 2569)</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">Google Play Package</span>
-            <span class="meta-value"><code>com.verity.moneyrecord</code> (v0.2.4+)</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">Privacy Support Email</span>
-            <span class="meta-value"><a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a></span>
-          </div>
-        </div>
-        <div class="trust-strip">
-          <div class="trust-pill">Encrypted Locally (SQLCipher + Keystore)</div>
-          <div class="trust-pill">100% Offline On-Device Small AI</div>
-          <div class="trust-pill">Zero Ad SDKs &amp; Zero Analytics SDKs</div>
-          <div class="trust-pill">Zero SMS &amp; Zero Location Permissions</div>
+          <div class="meta-item"><span class="meta-label">Developer</span><span class="meta-value">VeritY</span></div>
+          <div class="meta-item"><span class="meta-label">Last Updated</span><span class="meta-value">31 December 2026</span></div>
+          <div class="meta-item"><span class="meta-label">Contact</span><span class="meta-value"><a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a></span></div>
         </div>
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="main-container">
-    <!-- Table of Contents -->
-    <nav class="toc-nav" aria-label="สารบัญนโยบาย / Policy sections">
+  <main class="main">
+    <section id="local-data" class="card">
       <div class="lang-th" lang="th">
-        <p class="toc-title">หัวข้อสำคัญในนโยบายฉบับนี้</p>
-        <ul class="toc-links">
-          <li><a href="#local-ledger-ai">1. สมุดบัญชีในเครื่อง &amp; AI ออฟไลน์</a></li>
-          <li><a href="#permissions">2. สิทธิ์ในรุ่น Google Play</a></li>
-          <li><a href="#google-drive-backup">3. Google Sign-In &amp; สำรองข้อมูล</a></li>
-          <li><a href="#privacy-reports">4. รายงานปัญหาแบบเซนเซอร์ข้อมูล</a></li>
-          <li><a href="#play-billing">5. การซื้อ นากนับ Pro</a></li>
-          <li><a class="toc-delete" href="#delete-data">6. วิธีลบข้อมูลและบัญชี (#delete-data)</a></li>
-          <li><a href="#contact-updates">7. กลุ่มเป้าหมาย &amp; การติดต่อ</a></li>
+        <h2>1. ข้อมูลทางการเงินและการทำงานในเครื่อง</h2>
+        <ul>
+          <li>ข้อมูลรายรับ-รายจ่าย หมวดหมู่ บัญชี งบประมาณ เป้าหมาย และระบบช่วยจัดหมวดหมู่อัตโนมัติแบบออฟไลน์ในเครื่อง ประมวลผลและจัดเก็บแบบเข้ารหัสภายในอุปกรณ์ของคุณเท่านั้น</li>
+          <li>แอปไม่มีโฆษณา ไม่มีตัวติดตามพฤติกรรม ไม่ส่งข้อมูลการเงินออกไปยังเซิร์ฟเวอร์ของผู้พัฒนา และไม่มีระบบรายงานข้อผิดพลาดอัตโนมัติ</li>
         </ul>
       </div>
       <div class="lang-en" lang="en">
-        <p class="toc-title">Contents</p>
-        <ul class="toc-links">
-          <li><a href="#local-ledger-ai">1. On-Device Ledger &amp; Offline AI</a></li>
-          <li><a href="#permissions">2. Google Play Permissions</a></li>
-          <li><a href="#google-drive-backup">3. Google Sign-In &amp; Drive Backup</a></li>
-          <li><a href="#privacy-reports">4. Privacy-Safe Format Reports</a></li>
-          <li><a href="#play-billing">5. Serverless Play Billing</a></li>
-          <li><a class="toc-delete" href="#delete-data">6. Data &amp; Account Deletion (#delete-data)</a></li>
-          <li><a href="#contact-updates">7. Audience, Security &amp; Contact</a></li>
-        </ul>
-      </div>
-    </nav>
-
-    <!-- Section 1 -->
-    <section id="local-ledger-ai" class="policy-card">
-      <div class="lang-th" lang="th">
-        <div class="section-header">
-          <span class="section-num">1</span>
-          <h2>สมุดบัญชีเข้ารหัสในเครื่องและ AI ขนาดเล็กแบบออฟไลน์ (<code>Local Assist</code>)</h2>
-        </div>
-        <p>
-          ข้อมูลทางการเงินทั้งหมดของคุณใน <strong>นากนับ</strong> ได้แก่ รายการรายรับ-รายจ่าย ยอดเงิน หมวดหมู่ บัญชีและบัตร รอบบิลบัตรเครดิต งบประมาณ เป้าหมายการออม รายการเตือน การจับคู่รายการโอนบัญชีตัวเองหรือจ่ายบิลบัตร รวมถึงระบบคำแนะนำหมวดหมู่อัจฉริยะบนอุปกรณ์ (<code>Local Assist</code>) จะถูกประมวลผลและจัดเก็บแบบเข้ารหัส <strong>100% ภายในอุปกรณ์ของคุณเท่านั้น</strong>
-        </p>
+        <h2>1. Financial Data &amp; On-Device Processing</h2>
         <ul>
-          <li><strong>การเข้ารหัสฐานข้อมูลในเครื่อง:</strong> จัดเก็บในฐานข้อมูล <code>SQLCipher</code> และพื้นที่จัดเก็บที่ปกป้องกุญแจด้วย <strong>Android Keystore</strong> (<code>AES-256-GCM</code>) พร้อมปิดระบบสำรองข้อมูลคลาวด์และการย้ายเครื่องอัตโนมัติของระบบ Android (<code>android:allowBackup="false"</code>) เพื่อไม่ให้สำเนาข้อมูลถูกอัปโหลดโดยไม่รู้ตัว</li>
-          <li><strong>AI ขนาดเล็กแบบออฟไลน์ (<code>Local Assist</code> / คำแนะนำอัจฉริยะบนอุปกรณ์):</strong> การแนะนำหมวดหมู่รายจ่ายจากชื่อร้านค้าหรือรายละเอียดการชำระเงิน และการตรวจหาสลิป/แจ้งเตือนการเงินที่อาจตกหล่นในประวัติแจ้งเตือนที่คุณเปิดไว้ ทำงานด้วยตัวอ่านข้อความและตัวจำแนกสองภาษาขนาดเล็กที่ฝังมากับตัวแอปแบบออฟไลน์ 100% โดยไม่ส่งข้อความแจ้งเตือนหรือประวัติการใช้จ่ายออกนอกโทรศัพท์</li>
-          <li><strong>ปลอดโฆษณาและตัวติดตาม:</strong> นากนับ <strong>ไม่ใช้ Cloud AI</strong>, <strong>ไม่เรียกใช้ External LLM APIs</strong>, <strong>ไม่มี SDK โฆษณา (Zero Ad SDKs)</strong>, <strong>ไม่มี SDK วิเคราะห์พฤติกรรม (Zero Analytics SDKs)</strong> และไม่ส่งรายงานข้อผิดพลาดอัตโนมัติ</li>
-        </ul>
-      </div>
-
-      <div class="lang-en" lang="en">
-        <div class="section-header">
-          <span class="section-num">1</span>
-          <h2>On-Device Encrypted Ledger &amp; Offline Small AI (<code>Local Assist</code>)</h2>
-        </div>
-        <p>
-          All financial data in <strong>นากนับ</strong>—including transactions, amounts, notes, merchant or counterparty names, masked account/card endings, categories, accounts, credit card billing cycles, monthly/category budgets, savings goals, reminders, own-transfer and card-bill pairings, and smart category/receipt suggestions (<code>Local Assist</code>)—runs and stays <strong>100% locally on your device in encrypted storage</strong>.
-        </p>
-        <ul>
-          <li><strong>Encrypted Local Database:</strong> Records are stored in an encrypted <code>SQLCipher</code> database and Android Keystore-protected storage (<code>AES-256-GCM</code>). Automatic Android OS cloud backup and device-to-device transfer are disabled (<code>android:allowBackup="false"</code>) so unencrypted copies are never uploaded silently.</li>
-          <li><strong>100% Offline Small AI (<code>Local Assist</code>):</strong> Expense category suggestions from merchant names and payment details, as well as missed-receipt checks across opted-in saved notifications, execute entirely offline on your phone using deterministic rules and a compact bundled bilingual classifier. Zero transaction history leaves your device.</li>
-          <li><strong>Zero Cloud AI, Zero Ads, Zero Trackers:</strong> นากนับ contains <strong>zero cloud AI</strong>, <strong>zero external LLM APIs</strong>, <strong>zero advertising SDKs</strong>, <strong>zero analytics SDKs</strong>, and zero automatic crash or telemetry reporting.</li>
+          <li>Your transactions, categories, accounts, budgets, goals, and offline on-device categorization stay encrypted on your device only.</li>
+          <li>The app contains no ads, no analytics or tracking SDKs, no developer-hosted ledger server, and no automatic crash reporting.</li>
         </ul>
       </div>
     </section>
 
-    <!-- Section 2 -->
-    <section id="permissions" class="policy-card">
+    <section id="permissions" class="card">
       <div class="lang-th" lang="th">
-        <div class="section-header">
-          <span class="section-num">2</span>
-          <h2>สิทธิ์การเข้าถึงในรุ่นที่เผยแพร่บน Google Play</h2>
-        </div>
-        <p>
-          คุณสามารถจดบันทึกรายรับรายจ่ายเอง ตั้งงบประมาณ และดูปฏิทินสรุปยอดได้ครบถ้วนโดยไม่ต้องเปิดสิทธิ์อ่านการแจ้งเตือนใดๆ สิทธิ์การรับแจ้งเตือนด้านล่างปิดไว้เป็นค่าเริ่มต้นและเปิดใช้เมื่อคุณเลือกเองเท่านั้น:
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>สิทธิ์ / ความสามารถ</th>
-                <th>สถานะในรุ่น Google Play</th>
-                <th>ขอบเขตการทำงานและการคุ้มครองข้อมูล</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>การเข้าถึงการแจ้งเตือน</strong><br><code>BIND_NOTIFICATION_LISTENER_SERVICE</code></td>
-                <td>ทางเลือก (ผู้ใช้เปิดเอง)</td>
-                <td>แม้ Android อาจส่งแจ้งเตือนทุกแอปมาให้ขณะเปิดสิทธิ์ นากนับจะคัดกรองบนเครื่องและประมวลผล <strong>เฉพาะแอปการเงินที่คุณเลือกเปิดไว้</strong> เท่านั้น แอปอื่นจะถูกละทิ้งในหน่วยความจำทันที สำหรับ <strong>LINE</strong> ต้องกดยินยอมแยกและตรงกับชื่อบัญชีทางการที่เลือก (ชื่อผู้ส่งที่แสดงไม่ใช่การยืนยันตัวตนทางดิจิทัลจากธนาคาร)</td>
-              </tr>
-              <tr>
-                <td><strong>ประวัติการแจ้งเตือน</strong><br>(ค้นหาในการแจ้งเตือน)</td>
-                <td>ปิดเป็นค่าเริ่มต้น (ทางเลือก)</td>
-                <td>เก็บเฉพาะแจ้งเตือนใหม่จากแหล่งการเงินที่เปิดไว้ (คัดรหัส OTP/ความปลอดภัยออก) เข้ารหัสในเครื่องและหมดอายุภายใน <strong>7 วัน</strong> (สูงสุด 500 เวอร์ชัน / 2 MiB / 16 KiB ต่อเวอร์ชัน) และไม่ถูกรวมในไฟล์สำรองข้อมูล</td>
-              </tr>
-              <tr>
-                <td><strong>ตำแหน่งที่ตั้งและ GPS ทุกชนิด</strong><br><code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_BACKGROUND_LOCATION</code></td>
-                <td><strong>ไม่มีการขอหรือเก็บรวบรวม</strong></td>
-                <td>นากนับ <strong>ไม่ขอสิทธิ์ตำแหน่งที่ตั้งหรือพิกัด GPS ของอุปกรณ์</strong> ไม่มีการติดตามตำแหน่งทั้งขณะเปิดหน้าจอแอปและเบื้องหลัง</td>
-              </tr>
-              <tr>
-                <td><strong>การอ่านข้อความ SMS</strong><br><code>RECEIVE_SMS</code></td>
-                <td><strong>ไม่มีในรุ่น Google Play</strong></td>
-                <td>สิทธิ์รับ SMS และตัวรับ SMS <strong>ถูกตัดออกจากแพ็กเกจที่เผยแพร่บน Google Play Store อย่างถาวร</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout-box">
-          <strong>คำชี้แจงชัดเจนสำหรับรุ่น Google Play Store:</strong> แอป <code>com.verity.moneyrecord</code> ที่เผยแพร่ผ่าน Google Play Store <strong>ไม่มีการขอสิทธิ์ตำแหน่งที่ตั้งหรือ GPS ทุกชนิด (<code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_BACKGROUND_LOCATION</code>)</strong>, <strong>ไม่มีการขอสิทธิ์อ่านหรือรับ SMS (<code>RECEIVE_SMS</code>)</strong> และปิดระบบเก็บไฟล์วินิจฉัยของนักพัฒนาอย่างถาวร นอกจากนี้ การตรวจไอคอนแอปธนาคาร (<code>&lt;queries&gt;</code>) จำกัดเฉพาะรายชื่อแอปการเงินที่รองรับเพื่อแสดงไอคอนในเครื่องเท่านั้น ไม่มีการสแกนหรือส่งรายชื่อแอปในโทรศัพท์ของคุณออกนอกเครื่อง
-        </div>
+        <h2>2. สิทธิ์การเข้าถึงในรุ่น Google Play</h2>
+        <ul>
+          <li><strong>การเข้าถึงการแจ้งเตือน (ทางเลือก):</strong> ปิดเป็นค่าเริ่มต้น หากคุณเปิดใช้ แอปจะคัดกรองบนเครื่องและประมวลผลเฉพาะแอปการเงินที่คุณเลือกเปิดไว้เท่านั้น (LINE ต้องยินยอมแยก)</li>
+          <li><strong>ประวัติการแจ้งเตือน (ทางเลือก):</strong> ปิดเป็นค่าเริ่มต้น เก็บเฉพาะแจ้งเตือนการเงินใหม่แบบเข้ารหัสในเครื่องไม่เกิน 7 วัน และไม่รวมอยู่ในไฟล์สำรองข้อมูล</li>
+          <li><strong>ตำแหน่งที่ตั้ง / SMS:</strong> รุ่น Google Play ไม่ขอสิทธิ์ตำแหน่งที่ตั้ง/GPS และไม่ขอสิทธิ์อ่านหรือรับ SMS</li>
+        </ul>
       </div>
-
       <div class="lang-en" lang="en">
-        <div class="section-header">
-          <span class="section-num">2</span>
-          <h2>Permissions in the Google Play Store Distribution</h2>
-        </div>
-        <p>
-          Manual recording, budgets, credit card cycle tracking, and daily spending calendars work without granting Notification Access. All notification capture features below are optional and off by default:
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Permission / Feature</th>
-                <th>Google Play Status</th>
-                <th>Data Boundary &amp; Protection</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Notification Access</strong><br><code>BIND_NOTIFICATION_LISTENER_SERVICE</code></td>
-                <td>Optional (User-enabled)</td>
-                <td>While Android may deliver all active notifications to an enabled listener, นากนับ filters strictly on-device to <strong>only the financial apps you explicitly select</strong>; unrelated alerts are discarded immediately in memory. <strong>LINE</strong> capture requires separate consent and exact official sender-title matching (display titles are not authenticated bank identities).</td>
-              </tr>
-              <tr>
-                <td><strong>Notification History</strong><br>(Find in notifications)</td>
-                <td>Off by default (Opt-in)</td>
-                <td>Retains new alerts only from enabled financial catalog sources (excluding identifiable OTP/security codes), encrypted locally with a strict <strong>7-day expiry</strong> (max 500 versions, 2 MiB total, 16 KiB/version), and excluded from all backups.</td>
-              </tr>
-              <tr>
-                <td><strong>Device GPS &amp; Location</strong><br><code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_BACKGROUND_LOCATION</code></td>
-                <td><strong>NOT requested or collected</strong></td>
-                <td>นากนับ <strong>does not request or collect device GPS or location permissions</strong> and performs zero foreground or background location tracking.</td>
-              </tr>
-              <tr>
-                <td><strong>SMS Access</strong><br><code>RECEIVE_SMS</code></td>
-                <td><strong>NOT included on Google Play</strong></td>
-                <td><code>RECEIVE_SMS</code> and telephony SMS receivers are <strong>completely omitted from the Google Play Store distribution</strong>.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout-box">
-          <strong>Explicit Google Play Distribution Clarification:</strong> The Google Play Store release (<code>com.verity.moneyrecord</code>) <strong>does NOT request or collect any device GPS/location permissions (<code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_BACKGROUND_LOCATION</code>) or SMS permissions (<code>RECEIVE_SMS</code>)</strong>, and developer notification diagnostics are permanently disabled. Targeted <code>&lt;queries&gt;</code> entries are used solely on-device to display icons for the fixed catalog of supported financial apps and are never transmitted.
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3 -->
-    <section id="google-drive-backup" class="policy-card">
-      <div class="lang-th" lang="th">
-        <div class="section-header">
-          <span class="section-num">3</span>
-          <h2>การลงชื่อเข้าใช้ด้วย Google และการสำรองข้อมูลเข้ารหัสบน Google Drive</h2>
-        </div>
-        <h3>3.1 การลงชื่อเข้าใช้ด้วย Google (<code>openid</code>, <code>userinfo.email</code>)</h3>
+        <h2>2. Permissions on Google Play</h2>
         <ul>
-          <li>นากนับใช้ Google Sign-In เพื่อผูกสมุดบัญชีเข้ารหัสในเครื่องเข้ากับตัวตนบัญชี Google ของเจ้าของข้อมูล โดยเก็บรหัสบัญชี (<code>subject</code>), อีเมล และชื่อที่แสดง (หากมี) <strong>แบบเข้ารหัสไว้ในเครื่องเท่านั้น</strong></li>
-          <li><strong>ใช้งานออฟไลน์ได้และไม่มีเซิร์ฟเวอร์บัญชีของผู้พัฒนา:</strong> หลังยืนยันเจ้าของในครั้งแรกแล้ว คุณสามารถใช้งานสมุดบัญชีแบบออฟไลน์ได้ตลอดเวลา <strong>นากนับไม่มีฐานข้อมูลบัญชีผู้ใช้บนเซิร์ฟเวอร์ของ VeritY</strong> การออกจากระบบจะปิดสมุดบัญชีและพักการรับรายการ/สำรองอัตโนมัติ โดยข้อมูลเดิมยังคงเข้ารหัสอยู่ในเครื่อง</li>
-        </ul>
-
-        <h3>3.2 การสำรองข้อมูลเข้ารหัสบน Google Drive (ทางเลือก — <code>drive.appdata</code> เท่านั้น)</h3>
-        <ul>
-          <li><strong>เข้าถึงเฉพาะโฟลเดอร์ซ่อนของแอป:</strong> ปิดไว้เป็นค่าเริ่มต้น หากคุณเลือกเชื่อมต่อ แอปจะขอสิทธิ์เฉพาะ <code>https://www.googleapis.com/auth/drive.appdata</code> (โฟลเดอร์ซ่อนสำหรับข้อมูลแอป <code>appDataFolder</code>) ในบัญชี Google เจ้าของสมุดบัญชีเดียวกัน <strong>นากนับไม่สามารถดู อ่าน หรือแก้ไขไฟล์อื่นใดใน Google Drive ของคุณได้</strong> และไม่บันทึกโทเคนการเข้าถึงลงไฟล์</li>
-          <li><strong>เข้ารหัสด้วยรหัสผ่านของคุณก่อนอัปโหลด (<code>.mrbackup</code>):</strong> ข้อมูลสำรอง (รายการเงินที่บันทึกแล้ว หมวดหมู่ บัญชี งบประมาณ เป้าหมาย รายการเตือน และหมวดร้านค้าที่จำไว้ — ไม่รวมข้อความแจ้งเตือนดิบและประวัติแจ้งเตือน) จะถูกเข้ารหัสบนเครื่องด้วย <strong>รหัสผ่านสำรองที่คุณตั้งเอง</strong> ก่อนส่งผ่าน HTTPS ไปยัง Google Drive ทั้ง VeritY และ Google ไม่มีรหัสผ่านนี้และไม่สามารถถอดรหัสไฟล์ของคุณได้ (โปรดจดรหัสผ่านเก็บไว้นอกแอปในที่ปลอดภัย)</li>
-          <li><strong>สำรองอัตโนมัติรายวัน (เก็บ 7 ชุดล่าสุด):</strong> ปิดไว้เป็นค่าเริ่มต้น เมื่อเปิดใช้ แอปจะเก็บรหัสผ่านสำรองในเครื่องโดยปกป้องด้วย <strong>Android Keystore</strong> เพื่อสำรองข้อมูลวันละครั้งเมื่อใช้เครือข่ายที่ไม่คิดตามปริมาณข้อมูลและแบตเตอรี่ไม่ต่ำ โดยเก็บ <strong>สำเนาอัตโนมัติล่าสุดของการติดตั้งนี้ไว้ 7 ชุด</strong> (สำเนาที่กดสำรองเองจะคงอยู่จนกว่าจะลบ) การปิดสำรองอัตโนมัติหรือยกเลิกเชื่อมต่อจะลบรหัสผ่านที่จำไว้ออกจาก Android Keystore ทันที</li>
-          <li>การจัดการบัญชีและบริการ Google Drive อยู่ภายใต้ <a href="https://policies.google.com/privacy" rel="noopener noreferrer">นโยบายความเป็นส่วนตัวของ Google</a> ส่วนการส่งออกไฟล์ <code>.mrbackup</code> หรือไฟล์ตาราง <code>.csv</code> ลงที่เก็บข้อมูลอื่นทำได้ตามที่คุณเลือกเอง</li>
-        </ul>
-      </div>
-
-      <div class="lang-en" lang="en">
-        <div class="section-header">
-          <span class="section-num">3</span>
-          <h2>Google Sign-In &amp; Optional Encrypted Google Drive Backup</h2>
-        </div>
-        <h3>3.1 Google Sign-In (<code>openid</code>, <code>userinfo.email</code>)</h3>
-        <ul>
-          <li>นากนับ uses Google Sign-In to bind the local encrypted ledger on your phone to the owner's verified Google identity, storing the account ID (<code>subject</code>), email address, and display name (if provided) <strong>encrypted on your device</strong>.</li>
-          <li><strong>Offline Ready &amp; Zero Developer Account Database:</strong> Once initial sign-in confirmation succeeds, the ledger works offline. <strong>นากนับ operates zero developer-hosted account database</strong>—VeritY never receives or stores your Google account profile on any developer server. Signing out locks the ledger and pauses automatic capture and backup while keeping existing local encrypted data intact.</li>
-        </ul>
-
-        <h3>3.2 Optional Encrypted Google Drive Backup (<code>drive.appdata</code> Only)</h3>
-        <ul>
-          <li><strong>Hidden App Folder Scope Only:</strong> Off by default. When enabled by you, Drive backup requests strictly <code>https://www.googleapis.com/auth/drive.appdata</code> (the hidden <code>appDataFolder</code> in the same owner's Google Drive). <strong>นากนับ never reads, lists, or modifies any other files in your Google Drive</strong>, and keeps OAuth access tokens in memory only.</li>
-          <li><strong>Client-Side Passphrase Encryption (<code>.mrbackup</code>):</strong> Every snapshot (saved transactions, categories, accounts, budgets, savings goals, reminders, and remembered merchant categories—excluding raw notification text and notification history) is encrypted locally with <strong>your own backup passphrase</strong> before HTTPS upload. Neither VeritY nor Google receives your passphrase or can decrypt your backups—keep a safe copy of your passphrase outside the app.</li>
-          <li><strong>Automatic Daily Backup (Keeps 7 Latest Auto Snapshots):</strong> Off by default. When turned on, your backup passphrase is protected locally via <strong>Android Keystore</strong> (never sent to Google or VeritY) to run a daily encrypted backup over unmetered networks when battery is not low, retaining the <strong>7 latest automatic snapshots per installation</strong> (manual snapshots stay until deleted). Turning off auto-backup or disconnecting Drive erases the stored passphrase from Android Keystore immediately.</li>
-          <li>Google provides Google Sign-In and Google Drive under the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>. Manual <code>.mrbackup</code> and readable <code>.csv</code> exports use Android's system document picker under your control.</li>
+          <li><strong>Notification Access (Optional):</strong> Off by default. When enabled, the app filters on-device and processes only the financial apps you explicitly select (LINE requires separate consent).</li>
+          <li><strong>Notification History (Optional):</strong> Off by default. Keeps recent opted-in financial alerts encrypted locally for up to 7 days and excludes them from backups.</li>
+          <li><strong>Location / SMS:</strong> The Google Play release does not request location/GPS or SMS permissions.</li>
         </ul>
       </div>
     </section>
 
-    <!-- Section 4 -->
-    <section id="privacy-reports" class="policy-card">
+    <section id="google-drive" class="card">
       <div class="lang-th" lang="th">
-        <div class="section-header">
-          <span class="section-num">4</span>
-          <h2>รายงานปัญหาแจ้งเตือนแบบด่วน (2-Tap Quick Privacy Report) และรายงานแจ้งเตือนตกหล่น</h2>
-        </div>
-        <p>
-          นากนับ <strong>ไม่ส่งข้อมูลวินิจฉัยหรืออีเมลอัตโนมัติในเบื้องหลัง</strong> รายงานทุกรายการเกิดขึ้นเมื่อคุณเป็นผู้กดส่งเองเท่านั้น (ผ่านแอปอีเมลไปยัง <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a> เมนูแชร์ของ Android หรือบันทึกไฟล์ <code>.json</code> ในเครื่อง):
-        </p>
+        <h2>3. การเชื่อมต่อ Google และการสำรองข้อมูลบน Google Drive (ทางเลือก)</h2>
+        <h3>3.1 การลงชื่อเข้าใช้ด้วย Google</h3>
+        <p><strong>ไม่บังคับลงชื่อเข้าใช้</strong> เพื่อใช้งานแอป คุณสามารถใช้งานทุกฟีเจอร์ในเครื่องได้ทันทีโดยไม่ต้องล็อกอิน แอปจะขอเชื่อมต่อบัญชี Google เฉพาะเมื่อคุณเลือกเปิดใช้งานการสำรองข้อมูลบน Google Drive เท่านั้น และผู้พัฒนาไม่มีฐานข้อมูลบัญชีผู้ใช้บนเซิร์ฟเวอร์ของตนเอง</p>
+        <h3>3.2 การสำรองข้อมูลบน Google Drive</h3>
         <ul>
-          <li><strong>เซนเซอร์เลขบัญชี เบอร์โทร ชื่อผู้รับโอนที่มีตัวเลข และยอดเงินอัตโนมัติ:</strong> รายงานด่วน (2-Tap Quick Report) แนบโครงสร้างข้อความ ชื่อแหล่งแจ้งเตือน ประเภทปัญหา สถานะข้อความที่ถูกตัดทอนจากต้นทาง (<code>SourceLimit</code> ถ้ามี) รุ่นแอป/Android ป้ายร้านค้าที่ผ่านการเซนเซอร์ (คงชื่อร้านค้าทั่วไปไว้แต่พรางเบอร์โทรหรือเลขบัญชีที่ปนในป้ายโอนเงิน) และตัวอย่างข้อความที่เซนเซอร์แล้ว (<code>MaskedSample</code> เมื่อผ่านการตรวจความปลอดภัย แสดงให้เห็นชัดเจนในบัตรความเป็นส่วนตัวก่อนส่ง) โดยระบบบนเครื่องจะแทนที่เลขบัญชี เลขบัตร เบอร์โทรศัพท์ และเลขประจำตัวด้วย <code>[เลขบัญชี/เบอร์]</code> (หรือ <code>[REDACTED_ID]</code>) และแทนที่แต่ละยอดเงินตามลำดับด้วย <code>[ยอด_1]</code>, <code>[ยอด_2]</code>, ... (หรือ <code>[AMOUNT_1]</code>, <code>[AMOUNT_2]</code>, ...) โดยไม่เปิดเผยจำนวนเงินจริง</li>
-          <li><strong>บล็อกรหัส OTP / PIN / CVV อัตโนมัติ:</strong> ระบบตรวจความปลอดภัยในเครื่องจะบล็อกการแนบข้อความหรือหมายเหตุที่พบรหัส OTP, PIN, CVV/CVC, รหัสผ่าน หรือเลขบัตร/บัตรประชาชนเต็มที่ยังไม่เซนเซอร์ (ส่วนในหน้ารายงานฉบับเต็ม ตัวเลือกแนบข้อความต้นฉบับปิดเป็นค่าเริ่มต้นเสมอ)</li>
-          <li><strong>ตัดข้อมูล EXIF ของภาพหน้าจอและแสดงตัวอย่างก่อนส่ง:</strong> เมื่อรายงานด้วยภาพหน้าจอ (ไม่เกิน 8 MB) แอปจะล้างข้อมูลแฝง EXIF ออกจากไฟล์ภาพบนเครื่องก่อนแชร์ และทุกรายงานจะมีหน้าต่างพรีวิวข้อมูลจริงให้ตรวจทานก่อนส่งเสมอ</li>
-          <li><strong>วัตถุประสงค์และการลบข้อมูล:</strong> ข้อมูลรายงานที่ส่งมาที่ <code>verity.avar@gmail.com</code> ใช้ <strong>เฉพาะเพื่อปรับปรุงตัวอ่านแจ้งเตือนการเงิน</strong> และตรวจสอบสิทธิ์รับโค้ดรางวัล <strong><code>นากนับ Pro</code> ฟรี 15–30 วัน</strong> บน Google Play (เมื่อเข้าเกณฑ์รายงานปัญหาที่ยืนยันแล้ว) ไม่นำไปใช้เพื่อโฆษณาหรือขายต่อ และคุณสามารถแจ้งขอลบอีเมลรายงานได้ทุกเมื่อที่ <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a></li>
+          <li>ปิดเป็นค่าเริ่มต้น เมื่อเปิดใช้ แอปจะขอสิทธิ์เฉพาะโฟลเดอร์ซ่อนของแอป (<code>drive.appdata</code>) และไม่สามารถเข้าถึงไฟล์อื่นใน Google Drive ของคุณได้</li>
+          <li>ข้อมูลสำรองจะถูกเข้ารหัสด้วยรหัสผ่านที่คุณตั้งเองก่อนอัปโหลด ผู้พัฒนาและ Google ไม่สามารถเปิดอ่านข้อมูลสำรองของคุณได้</li>
+          <li>การใช้บริการ Google อยู่ภายใต้ <a href="https://policies.google.com/privacy" rel="noopener noreferrer">นโยบายความเป็นส่วนตัวของ Google</a></li>
         </ul>
       </div>
-
       <div class="lang-en" lang="en">
-        <div class="section-header">
-          <span class="section-num">4</span>
-          <h2>2-Tap Quick Privacy Report &amp; Missing Notification Report</h2>
-        </div>
-        <p>
-          นากนับ <strong>never transmits background crash reports, diagnostics, or emails automatically</strong>. Reports are strictly <strong>user-initiated</strong> via email to <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a>, Android's share sheet chooser, or saving a local <code>.json</code> file:
-        </p>
+        <h2>3. Optional Google Sign-In &amp; Google Drive Backup</h2>
+        <h3>3.1 Google Sign-In</h3>
+        <p><strong>Sign-in is not required</strong> to use the app. Google Sign-In is requested only if you choose to connect Google Drive backup. VeritY does not operate an account database on any developer server.</p>
+        <h3>3.2 Google Drive Backup</h3>
         <ul>
-          <li><strong>Automatic On-Device Masking of IDs, Merchant Digits &amp; Sequential Amounts:</strong> The 2-Tap Quick Report includes normalized message structure tokens, source name/ID, issue type, optional sender/OS truncation status (<code>SourceLimit</code>), app/Android/parser versions, a redacted merchant label (preserving real store names while masking any embedded phone/account digits), and—whenever credential screening passes—an automatically redacted <code>MaskedSample</code> shown directly inside the privacy preview card before sending. On-device redaction replaces bank account, card, phone, and national ID numbers with <code>[REDACTED_ID]</code> (or <code>[เลขบัญชี/เบอร์]</code> in Thai) and masks monetary amounts left-to-right with sequential placeholders <code>[AMOUNT_1]</code>, <code>[AMOUNT_2]</code>, ... (or <code>[ยอด_1]</code>, <code>[ยอด_2]</code>, ... in Thai) without exposing actual money values.</li>
-          <li><strong>Automatic OTP / PIN / CVV Blocking:</strong> Built-in screening blocks sample text or notes containing OTPs, PINs, CVV/CVC strings, passwords, or unredacted card PAN / national ID numbers. In the full Missing Notification Report screen, raw original text is off by default.</li>
-          <li><strong>Screenshot EXIF Stripping &amp; Live Preview:</strong> Screenshot reports (up to 8 MB) strip embedded image EXIF metadata on-device before opening the share chooser, and every report displays a live payload preview before you confirm sending.</li>
-          <li><strong>Purpose, Promo Rewards &amp; Deletion:</strong> Reports emailed to <code>verity.avar@gmail.com</code> are used <strong>solely to improve notification parser compatibility</strong> (and verify eligibility for complimentary <strong>15–30 day <code>นากนับ Pro</code> Google Play promo code</strong> rewards when applicable), are never shared for marketing, and are deleted permanently upon request to <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a>.</li>
+          <li>Off by default. When connected, the app uses only its hidden app folder (<code>drive.appdata</code>) and cannot access your other Google Drive files.</li>
+          <li>Backups are encrypted with your own passphrase before upload; neither VeritY nor Google can decrypt them.</li>
+          <li>Google services are governed by the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
         </ul>
       </div>
     </section>
 
-    <!-- Section 5 -->
-    <section id="play-billing" class="policy-card">
+    <section id="reports" class="card">
       <div class="lang-th" lang="th">
-        <div class="section-header">
-          <span class="section-num">5</span>
-          <h2>การซื้อ <code>นากนับ Pro</code> แบบไร้เซิร์ฟเวอร์ (Serverless Google Play Billing)</h2>
-        </div>
-        <p>
-          นากนับใช้งานฟรีได้ตลอดไป (จดเองไม่จำกัด + เปิดรับแจ้งเตือนอัตโนมัติสูงสุด 5 แหล่งการเงิน ไม่มีโฆษณา) สำหรับผู้ที่เลือกสมัครหรือซื้อ <strong><code>นากนับ Pro</code></strong> (รายเดือน รายปี ซื้อขาดตลอดชีพ หรือใช้โค้ดโปรโมชัน Google Play):
-        </p>
+        <h2>4. รายงานปัญหาแจ้งเตือน (ผู้ใช้เป็นผู้ส่งเองเท่านั้น)</h2>
         <ul>
-          <li><strong>ชำระเงินผ่าน Google Play โดยตรง:</strong> รายการชำระเงิน การต่ออายุ การคืนเงิน และการใช้โค้ดโปรโมชัน (Promo Codes) ประมวลผลโดย Google Play ทั้งหมด VeritY ไม่ได้รับหรือเก็บข้อมูลบัตรเครดิตหรือวิธีการชำระเงินของคุณ</li>
-          <li><strong>ตรวจลายเซ็นใบเสร็จในเครื่อง ไม่ส่งโทเคนเข้าเซิร์ฟเวอร์ผู้พัฒนา:</strong> แอปตรวจสอบลายเซ็นดิจิทัล RSA (<code>SHA1withRSA</code>) ของ Google Play <strong>ในเครื่องของคุณโดยตรง</strong> ผ่าน Google Play Billing Library และเก็บสถานะสิทธิ์แบบเข้ารหัสไว้ใน <code>EncryptedSharedPreferences</code> ที่ปกป้องด้วย <strong>Android Keystore</strong> <strong>ไม่มีเซิร์ฟเวอร์ระบบบิลลิ่งของผู้พัฒนา</strong> คอยรับโทเคนการซื้อหรือข้อมูลการเงินของคุณ</li>
+          <li>แอปไม่ส่งรายงานหรืออีเมลในพื้นหลัง คุณเป็นผู้เลือกตรวจสอบตัวอย่างและกดส่งเองผ่านแอปอีเมล (<a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a>) เมนูแชร์ หรือบันทึกไฟล์ในเครื่อง</li>
+          <li>แอปช่วยพรางข้อมูลส่วนตัว (เช่น เลขบัญชี เบอร์โทร ชื่อบุคคล และยอดเงิน) และล้างข้อมูลแฝงของภาพหน้าจอก่อนส่ง</li>
+          <li>ข้อมูลที่ส่งมาใช้เฉพาะเพื่อปรับปรุงความแม่นยำของแอปและพิจารณาสิทธิ์โค้ดรางวัลเมื่อเข้าเกณฑ์ ไม่นำไปใช้เพื่อโฆษณา และสามารถแจ้งขอลบได้ทุกเมื่อ</li>
         </ul>
       </div>
-
       <div class="lang-en" lang="en">
-        <div class="section-header">
-          <span class="section-num">5</span>
-          <h2>Serverless Google Play Billing (<code>นากนับ Pro</code> &amp; Promo Codes)</h2>
-        </div>
-        <p>
-          นากนับ is free forever for manual recording and up to 5 active financial notification sources with zero ads. Optional <strong><code>นากนับ Pro</code></strong> subscriptions, lifetime one-time purchases, and promo codes are handled as follows:
-        </p>
+        <h2>4. User-Initiated Issue Reports</h2>
         <ul>
-          <li><strong>Processed Directly by Google Play:</strong> All billing transactions, subscriptions, renewals, and promo code redemptions are processed directly by Google Play. VeritY never sees or collects your payment card or bank details.</li>
-          <li><strong>On-Device RSA Verification (Zero Billing Server):</strong> The app verifies Google Play's cryptographic RSA purchase signature (<code>SHA1withRSA</code>) <strong>locally on your device</strong> via Google Play Billing Library and stores encrypted entitlement state in Android Keystore <code>EncryptedSharedPreferences</code>. <strong>No developer-hosted billing server</strong> receives purchase tokens or financial data.</li>
+          <li>Reports are never sent automatically in the background; you always preview and send them yourself via email (<a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a>), the share sheet, or a local file.</li>
+          <li>Sensitive details (such as account numbers, phone numbers, person names, and amounts) are masked on-device, and screenshot metadata is stripped before sharing.</li>
+          <li>Reports are used solely to improve app compatibility and review optional promo-code rewards, never for advertising, and can be deleted upon request.</li>
         </ul>
       </div>
     </section>
 
-    <!-- Section 6: Data Deletion (#delete-data) -->
-    <section id="delete-data" class="policy-card deletion-card" aria-label="การควบคุมและวิธีลบข้อมูล / Data Control and Deletion">
+    <section id="billing" class="card">
       <div class="lang-th" lang="th">
-        <div class="section-header">
-          <span class="section-num">6</span>
-          <h2>การควบคุมและวิธีลบข้อมูลและบัญชีผู้ใช้ (<code>#delete-data</code>)</h2>
-        </div>
-        <p>
-          เนื่องจากนากนับ <strong>ไม่มีเซิร์ฟเวอร์เก็บสมุดบัญชีหรือฐานข้อมูลบัญชีผู้ใช้ของผู้พัฒนา</strong> คุณสามารถลบข้อมูลในเครื่อง ข้อมูลผูกบัญชี Google ไฟล์สำรองบน Google Drive และขอลบอีเมลรายงานได้ครบทุกส่วนตามขั้นตอนต่อไปนี้:
-        </p>
-
-        <div class="deletion-step-grid">
-          <div class="deletion-step">
-            <h3>(ก) ลบข้อมูลรายการการเงินและข้อมูลผูกบัญชีในเครื่องทั้งหมด (ทำได้ทันที)</h3>
-            <ol>
-              <li><strong>ลบผ่านเมนูในแอป:</strong> เปิด <strong>นากนับ</strong> &rarr; <strong>ตั้งค่า (Settings)</strong> &rarr; <strong>ความเป็นส่วนตัวและความปลอดภัย (Privacy and security)</strong> &rarr; แตะ <strong>ลบข้อมูลรายการในเครื่องทั้งหมด (Delete all local transaction data)</strong> &rarr; ยืนยัน <strong>ลบทั้งหมด (Delete all)</strong> (สามารถกด <em>ล้างรายละเอียดข้อความที่เก็บไว้</em> แยกได้เช่นกัน)</li>
-              <li><strong>ล้างข้อมูลแอปหรือถอนการติดตั้งบน Android (ลบทั้งสมุดบัญชีและบัญชี Google ที่ผูกในเครื่อง):</strong> ไปที่ <strong>การตั้งค่า Android (Settings)</strong> &rarr; <strong>แอป (Apps)</strong> &rarr; <strong>นากนับ</strong> &rarr; <strong>ที่เก็บข้อมูลและแคช (Storage &amp; cache)</strong> &rarr; <strong>ล้างที่เก็บข้อมูล (Clear storage)</strong> หรือกด <strong>ถอนการติดตั้ง (Uninstall)</strong></li>
-            </ol>
-            <p><small>หมายเหตุ: การลบข้อมูลในเครื่องไม่ยกเลิกสมาชิก Google Play โดยอัตโนมัติ (จัดการยกเลิกได้ที่แอป Google Play Store &rarr; การชำระเงินและการสมัครใช้บริการ)</small></p>
-          </div>
-
-          <div class="deletion-step">
-            <h3>(ข) ลบไฟล์สำรองเข้ารหัสบน Google Drive และถอนสิทธิ์การเชื่อมต่อ</h3>
-            <ol>
-              <li><strong>ลบจากในแอปนากนับ:</strong> เปิด <strong>นากนับ</strong> &rarr; <strong>ตั้งค่า (Settings)</strong> &rarr; <strong>สำรองและส่งออกข้อมูล (Backup and export)</strong> &rarr; <strong>สำรองข้อมูลบน Google Drive (Google Drive backup)</strong> &rarr; แตะ <strong>ลบข้อมูลสำรอง (Delete backup)</strong> ในสำเนาที่ต้องการลบ และแตะ <strong>ยกเลิกการเชื่อมต่อ (Disconnect)</strong></li>
-              <li><strong>ลบผ่าน Google Drive โดยตรง (ทำได้แม้ลบแอปไปแล้ว):</strong> เปิด <a href="https://drive.google.com" rel="noopener noreferrer">drive.google.com</a> &rarr; <strong>การตั้งค่า (Settings ⚙)</strong> &rarr; <strong>จัดการแอป (Manage Apps)</strong> &rarr; ค้นหา <strong>นากนับ</strong> &rarr; <strong>ตัวเลือก (Options)</strong> &rarr; เลือก <strong>ลบข้อมูลแอปที่ซ่อนอยู่ (Delete hidden app data)</strong> และ <strong>ยกเลิกการเชื่อมต่อจากไดรฟ์</strong> (ถอนสิทธิ์บัญชี Google เพิ่มเติมได้ที่ <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a>)</li>
-            </ol>
-          </div>
-
-          <div class="deletion-step">
-            <h3>(ค) แจ้งขอลบอีเมลติดต่อหรือรายงานรูปแบบแจ้งเตือนที่เคยส่งให้ผู้พัฒนา</h3>
-            <p>
-              หากคุณเคยส่งอีเมลสอบถามหรือส่งรายงานรูปแบบแจ้งเตือนมาที่ผู้พัฒนา โปรดส่งอีเมลแจ้งขอลบมาที่ <a href="mailto:verity.avar@gmail.com?subject=%E0%B8%82%E0%B8%AD%E0%B8%A5%E0%B8%9A%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%20-%20Request%20Data%20Deletion"><strong>verity.avar@gmail.com</strong></a> จากอีเมลที่ใช้ติดต่อ (ห้ามแนบรหัสผ่านหรือรหัส OTP) ทั้งนี้ VeritY จะลบอีเมลและไฟล์แนบดังกล่าวอย่างถาวรและแจ้งยืนยันกลับ <strong>ภายใน 30 วัน</strong>
-            </p>
-          </div>
-        </div>
+        <h2>5. การซื้อ นากนับ Pro และสถานะสิทธิ์การใช้งาน</h2>
+        <ul>
+          <li>การชำระเงิน การสมัครสมาชิก การซื้อขาด การคืนเงิน และการใช้โค้ดโปรโมชัน ดำเนินการผ่าน <strong>Google Play</strong> โดยตรง ผู้พัฒนาไม่ได้รับข้อมูลบัตรหรือวิธีการชำระเงินของคุณ และไม่มีเซิร์ฟเวอร์ระบบบิลลิ่งของผู้พัฒนา</li>
+          <li>เพื่อรักษาสิทธิ์การใช้งานของคุณเมื่อติดตั้งแอปใหม่หรือเปลี่ยนเครื่อง แอปอาจจัดเก็บข้อมูลสถานะแพ็กเกจ/สิทธิ์การใช้งานแบบย่อ (ไม่มีข้อมูลการเงินหรือรายการค่าใช้จ่าย) ไว้บนอุปกรณ์ ผ่านบริการ Google Play Services และในโฟลเดอร์ซ่อนของ Google Drive เมื่อคุณเชื่อมต่อ Drive ไว้</li>
+        </ul>
       </div>
-
       <div class="lang-en" lang="en">
-        <div class="section-header">
-          <span class="section-num">6</span>
-          <h2>Data Control &amp; Account / Data Deletion (<code>#delete-data</code>)</h2>
-        </div>
-        <p>
-          Because นากนับ operates <strong>zero developer-hosted account or ledger servers</strong>, you can delete your local financial data, local Google identity binding, encrypted Google Drive backups, and any emailed support reports anytime using the steps below:
-        </p>
-
-        <div class="deletion-step-grid">
-          <div class="deletion-step">
-            <h3>(a) Delete All Local Records &amp; On-Device Account Binding (Immediate)</h3>
-            <ol>
-              <li><strong>In-App Reset / Clear:</strong> Open <strong>นากนับ</strong> &rarr; <strong>Settings (ตั้งค่า)</strong> &rarr; <strong>Privacy and security (ความเป็นส่วนตัวและความปลอดภัย)</strong> &rarr; tap <strong>Delete all local transaction data (ลบข้อมูลรายการในเครื่องทั้งหมด)</strong> &rarr; confirm <strong>Delete all</strong>. (You may also use <em>Clear retained details</em> anytime.)</li>
-              <li><strong>Android Settings Clear Storage or Uninstall (Removes Ledger &amp; Local Google Account Binding):</strong> Open Android <strong>Settings</strong> &rarr; <strong>Apps</strong> &rarr; <strong>นากนับ</strong> &rarr; <strong>Storage &amp; cache</strong> &rarr; tap <strong>Clear storage / Clear data</strong>, or <strong>Uninstall</strong> the app.</li>
-            </ol>
-            <p><small>Note: Clearing app data or uninstalling does not automatically cancel an active Google Play subscription—manage subscriptions in Google Play Store &rarr; Payments &amp; subscriptions &rarr; Subscriptions.</small></p>
-          </div>
-
-          <div class="deletion-step">
-            <h3>(b) Delete Encrypted Google Drive Backups &amp; Disconnect Access</h3>
-            <ol>
-              <li><strong>In-App Deletion:</strong> Open <strong>นากนับ</strong> &rarr; <strong>Settings</strong> &rarr; <strong>Backup and export</strong> &rarr; <strong>Google Drive backup</strong> &rarr; tap <strong>Delete backup</strong> on each snapshot under <em>Saved backups</em>, then tap <strong>Disconnect</strong>.</li>
-              <li><strong>Via Google Drive (Works Even After Uninstalling):</strong> Open <a href="https://drive.google.com" rel="noopener noreferrer">drive.google.com</a> &rarr; <strong>Settings (⚙)</strong> &rarr; <strong>Manage Apps</strong> &rarr; find <strong>นากนับ</strong> &rarr; <strong>Options</strong> &rarr; click <strong>Delete hidden app data</strong> and <strong>Disconnect from Drive</strong>. You can also revoke Google permissions at <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
-            </ol>
-          </div>
-
-          <div class="deletion-step">
-            <h3>(c) Request Deletion of Emailed Support or Format Reports</h3>
-            <p>
-              If you previously sent a support inquiry or notification format report to us by email, request deletion anytime by emailing <a href="mailto:verity.avar@gmail.com?subject=Request%20Data%20Deletion%20-%20NakNab"><strong>verity.avar@gmail.com</strong></a> from the email address you used (never include passwords or OTPs). VeritY will permanently delete your email thread and attachments and confirm completion <strong>within 30 days</strong>.
-            </p>
-          </div>
-        </div>
+        <h2>5. Google Play Billing &amp; Plan Eligibility</h2>
+        <ul>
+          <li>All purchases, subscriptions, lifetime plans, refunds, and promo codes are processed directly by <strong>Google Play</strong>. VeritY never receives your payment details and operates no billing server.</li>
+          <li>To keep your app plan or eligibility consistent across reinstalls and devices, minimal non-financial plan status may be stored on-device and synced via Google Play Services and (when connected) your hidden Google Drive app folder.</li>
+        </ul>
       </div>
     </section>
 
-    <!-- Section 7 -->
-    <section id="contact-updates" class="policy-card">
+    <section id="delete-data" class="card highlight">
       <div class="lang-th" lang="th">
-        <div class="section-header">
-          <span class="section-num">7</span>
-          <h2>กลุ่มผู้ใช้เป้าหมาย ความปลอดภัย การปรับปรุงนโยบาย และการติดต่อ</h2>
-        </div>
-        <ul>
-          <li><strong>กลุ่มผู้ใช้เป้าหมาย (18+):</strong> นากนับออกแบบมาสำหรับผู้ใหญ่อายุ 18 ปีขึ้นไปที่จัดการการเงินส่วนบุคคล ไม่ได้มุ่งเน้นให้บริการแก่เด็กอายุต่ำกว่า 13 ปี และผู้พัฒนาไม่มีเจตนาเก็บรวบรวมข้อมูลส่วนบุคคลของเด็ก หากผู้ปกครองพบว่ามีการส่งข้อมูลของบุตรหลานมาทางอีเมลสนับสนุน สามารถติดต่อขอลบได้ทันที</li>
-          <li><strong>ความปลอดภัยและการส่งออกข้อมูล:</strong> แม้ข้อมูลในเครื่องจะได้รับการปกป้องด้วย SQLCipher และ Android Keystore แต่ความปลอดภัยยังคงขึ้นอยู่กับการดูแลรหัสล็อกหน้าจอและสภาพอุปกรณ์ที่ไม่ถูกดัดแปลงระบบ (Root) สำหรับไฟล์ที่คุณสั่งส่งออกหรือแชร์ไปยังแอปอื่นจะอยู่ภายใต้นโยบายของบริการปลายทางที่คุณเลือก</li>
-          <li><strong>การปรับปรุงนโยบายและการติดต่อ:</strong> หากมีการเปลี่ยนแปลงการใช้ข้อมูลในสาระสำคัญ VeritY จะอัปเดตนโยบายและวันที่มีผลบังคับใช้บนหน้าเว็บนี้และในแอปก่อนเปิดใช้งาน หากมีข้อสงสัยหรือคำขอเกี่ยวกับข้อมูลส่วนบุคคล ติดต่อ <strong>VeritY</strong> ได้ที่ <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a></li>
-        </ul>
+        <h2>6. วิธีลบข้อมูลของคุณ (<code>#delete-data</code>)</h2>
+        <p>เนื่องจากผู้พัฒนาไม่มีเซิร์ฟเวอร์เก็บข้อมูลบัญชีหรือสมุดบัญชีของคุณ คุณสามารถลบข้อมูลทั้งหมดได้ด้วยตนเองดังนี้:</p>
+        <ol>
+          <li><strong>ข้อมูลในเครื่อง:</strong> เปิดแอป &rarr; ตั้งค่า &rarr; ความเป็นส่วนตัวและความปลอดภัย &rarr; ลบข้อมูลรายการในเครื่องทั้งหมด หรือไปที่ การตั้งค่า Android &rarr; แอป &rarr; นากนับ &rarr; ที่เก็บข้อมูล &rarr; ล้างที่เก็บข้อมูล / ถอนการติดตั้ง</li>
+          <li><strong>ข้อมูลบน Google Drive:</strong> ลบในแอป (สำรองข้อมูลบน Google Drive &rarr; ลบข้อมูลสำรอง / ยกเลิกการเชื่อมต่อ) หรือเข้า <a href="https://drive.google.com" rel="noopener noreferrer">drive.google.com</a> &rarr; การตั้งค่า &rarr; จัดการแอป &rarr; นากนับ &rarr; ลบข้อมูลแอปที่ซ่อนอยู่ (ถอนสิทธิ์บัญชี Google ได้ที่ <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a>)</li>
+          <li><strong>อีเมลรายงานที่เคยส่ง:</strong> ส่งอีเมลแจ้งขอลบมาที่ <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a> จากอีเมลที่ใช้ส่ง ผู้พัฒนาจะลบและแจ้งยืนยันกลับภายใน 30 วัน</li>
+        </ol>
+        <p><small>หมายเหตุ: การลบแอปหรือล้างข้อมูลในเครื่องไม่ยกเลิกสมาชิก Google Play โดยอัตโนมัติ โปรดจัดการที่ Google Play Store &rarr; การชำระเงินและการสมัครใช้บริการ</small></p>
       </div>
-
       <div class="lang-en" lang="en">
-        <div class="section-header">
-          <span class="section-num">7</span>
-          <h2>Target Audience, Security, Policy Updates &amp; Contact</h2>
-        </div>
-        <ul>
-          <li><strong>Target Audience (18+) &amp; Children's Privacy:</strong> นากนับ is designed for adults (18+) managing personal finances and is not directed to children under 13. VeritY does not knowingly collect personal information from children; parents or guardians may contact us at <code>verity.avar@gmail.com</code> to delete any inadvertently emailed information.</li>
-          <li><strong>Device Security &amp; External Exports:</strong> While local data is encrypted with SQLCipher and Android Keystore, software encryption cannot protect against an unlocked, rooted, or compromised device. Exported CSV/backup files or reports shared to external apps are governed by the destination service's own privacy policy.</li>
-          <li><strong>Updates &amp; Contact:</strong> Material changes to data practices will be published on this page and inside the app with an updated effective date prior to release. For any privacy questions or requests, contact <strong>VeritY</strong> at <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a>.</li>
-        </ul>
+        <h2>6. How to Delete Your Data (<code>#delete-data</code>)</h2>
+        <p>Because VeritY operates no account or ledger server, you can delete your data directly:</p>
+        <ol>
+          <li><strong>Local Device Data:</strong> Open นากนับ &rarr; Settings &rarr; Privacy and security &rarr; Delete all local transaction data, or use Android Settings &rarr; Apps &rarr; นากนับ &rarr; Storage &rarr; Clear storage / Uninstall.</li>
+          <li><strong>Google Drive App Data:</strong> Delete snapshots and disconnect inside the app, or visit <a href="https://drive.google.com" rel="noopener noreferrer">drive.google.com</a> &rarr; Settings &rarr; Manage Apps &rarr; นากนับ &rarr; Delete hidden app data. You can revoke permissions at <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
+          <li><strong>Emailed Reports:</strong> Email <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a> from the address used to send the report; we will delete it and confirm within 30 days.</li>
+        </ol>
+        <p><small>Note: Uninstalling does not cancel active Google Play subscriptions. Manage them in Google Play Store &rarr; Payments &amp; subscriptions.</small></p>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <div class="lang-th" lang="th">
+        <h2>7. กลุ่มผู้ใช้เป้าหมาย การปรับปรุงนโยบาย และการติดต่อ</h2>
+        <p>นากนับออกแบบสำหรับผู้ใช้อายุ 18 ปีขึ้นไปและไม่ได้มุ่งเน้นเด็กอายุต่ำกว่า 13 ปี หากมีการเปลี่ยนแปลงนโยบายในสาระสำคัญจะอัปเดตบนหน้านี้พร้อมวันที่ใหม่ ติดต่อ <strong>VeritY</strong> ได้ที่ <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a></p>
+      </div>
+      <div class="lang-en" lang="en">
+        <h2>7. Audience, Policy Updates &amp; Contact</h2>
+        <p>นากนับ is intended for adults (18+) and not directed to children under 13. Material policy updates will be posted here with an updated date. Contact <strong>VeritY</strong> at <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a>.</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="footer-inner">
       <div>
-        <span class="lang-th" lang="th"><strong>นากนับ</strong> โดย <strong>VeritY</strong> · อัปเดตล่าสุด 26 ธันวาคม 2569</span>
-        <span class="lang-en" lang="en"><strong>นากนับ (NakNab)</strong> by <strong>VeritY</strong> · Updated 26 December 2026</span>
+        <span class="lang-th" lang="th"><strong>นากนับ</strong> โดย <strong>VeritY</strong> · อัปเดต 31 ธันวาคม 2569</span>
+        <span class="lang-en" lang="en"><strong>นากนับ (NakNab)</strong> by <strong>VeritY</strong> · Updated 31 December 2026</span>
       </div>
-      <div>
-        <a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a> · <a href="#delete-data">#delete-data</a>
-      </div>
+      <div><a href="mailto:verity.avar@gmail.com">verity.avar@gmail.com</a> · <a href="#delete-data">#delete-data</a></div>
     </div>
   </footer>
 
@@ -1082,57 +324,37 @@
     (function () {
       var root = document.documentElement;
       var buttons = document.querySelectorAll('[data-set-lang]');
-
       function syncButtons(lang) {
         for (var i = 0; i < buttons.length; i++) {
-          var btn = buttons[i];
-          var isMatch = btn.getAttribute('data-set-lang') === lang;
-          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-set-lang') === lang ? 'true' : 'false');
         }
       }
-
-      function applyLanguage(lang, updateUrl) {
+      function applyLang(lang, updateUrl) {
         if (lang !== 'en' && lang !== 'th') return;
         root.classList.add('js-ready');
         root.setAttribute('data-active-lang', lang);
         root.setAttribute('lang', lang);
         syncButtons(lang);
-
         if (updateUrl && window.history && window.history.replaceState) {
           try {
             var url = new URL(window.location.href);
-            if (lang === 'en') {
-              url.searchParams.set('lang', 'en');
-            } else {
-              url.searchParams.delete('lang');
-            }
-            if (url.hash === '#en' || url.hash === '#th') {
-              url.hash = '';
-            }
+            if (lang === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+            if (url.hash === '#en' || url.hash === '#th') url.hash = '';
             window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-          } catch (e) {
-            /* Ignore file:// or older browser URL replacement issues */
-          }
+          } catch (e) {}
         }
       }
-
       for (var i = 0; i < buttons.length; i++) {
         buttons[i].addEventListener('click', function (ev) {
           ev.preventDefault();
-          var targetLang = this.getAttribute('data-set-lang');
-          applyLanguage(targetLang, true);
+          applyLang(this.getAttribute('data-set-lang'), true);
         });
       }
-
       window.addEventListener('hashchange', function () {
         var h = (window.location.hash || '').toLowerCase();
-        if (h === '#en') {
-          applyLanguage('en', false);
-        } else if (h === '#th') {
-          applyLanguage('th', false);
-        }
+        if (h === '#en') applyLang('en', false);
+        else if (h === '#th') applyLang('th', false);
       });
-
       syncButtons(root.getAttribute('data-active-lang') || 'th');
     })();
   </script>
